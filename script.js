@@ -100,7 +100,7 @@
         {
           level: 1, id: "mcpherson", name: "McPherson Library", icon: "📚", left: 68, top: 41, width: 21, height: 16, labelTop: 63,
           answer: "reading",
-          clues: clue([11954964, 9158359, 40249095, 9572525, 6550123, 15361558, 10803232, 9572569], ["Reading in a library", "Reading a book", "A quiet library", "Students reading", "Reading beside bookshelves", "People reading together", "Reading in a vintage library", "Reading in a library"] ),
+          clues: clue([11954964, 9158359, 40249095, 3832026, 6550123, 320265, 10803232, 267582], ["Reading in a library", "Reading a book", "A quiet library", "Marking a page with a bookmark", "Reading beside bookshelves", "A book with a red bookmark", "Reading in a vintage library", "Glasses resting on an open book"]),
           description: "The McPherson Library is UVic's main library and an important place for study and research. Students can use library collections, research support, study spaces, and resources for their coursework.",
           facts: ["Books, journals, and digital resources", "Individual and group study", "Research help and learning support"],
           photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_McPherson_Library.jpg?width=900", "Exterior of McPherson Library", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_McPherson_Library.jpg")
@@ -116,7 +116,7 @@
         {
           level: 6, id: "strong", name: "David Strong Building", icon: "📘", left: 18, top: 22, width: 21, height: 17, labelTop: 61,
           answer: "study",
-          clues: clue([8199762, 9572464, 5234735, 6549368, 8197511, 37810244, 8423404, 8199160], ["Students studying", "Library study", "Study partners", "Study materials", "Students in a classroom", "Students collaborating", "Classroom discussion", "Students learning together"]),
+          clues: clue([8199762, 9572464, 5234735, 6549368, 3832033, 8553917, 8423404, 6958536], ["Students studying", "Library study", "Study partners", "Study materials", "Sticky notes marking pages", "Highlighting notes", "Classroom discussion", "Highlighting a textbook"]),
           description: "The David Strong Building is an academic building on UVic's campus. Students use campus learning spaces to attend classes, work on assignments, and meet with classmates.",
           facts: ["Academic and teaching spaces", "Student learning", "A place to work on coursework"],
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-dsb-720x405.jpg", "Exterior of the David Strong Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/david-strong.php")
@@ -124,7 +124,7 @@
         {
           level: 4, id: "maclaurin", name: "MacLaurin Building", icon: "✏️", left: 11, top: 56, width: 22, height: 15, labelTop: 59,
           answer: "teach",
-          clues: clue([8923154, 5212342, 5212337, 8617816, 8923076, 8617967, 8923042, 5212335], ["Teacher in class", "Teaching students", "Classroom lesson", "Guiding learners", "Teacher helping students", "Teacher and students", "Teacher guiding a lesson", "Teacher with learners"]),
+          clues: clue([8923154, 5212342, 5212337, 301943, 8923076, 256520, 8923042, 265076], ["Teacher in class", "Teaching students", "Classroom lesson", "A desk with a red apple", "Teacher helping students", "An apple on a stack of books", "Teacher guiding a lesson", "ABC on a chalkboard"]),
           description: "The MacLaurin Building is closely associated with education and learning at UVic. It includes spaces used for teaching, studying, and preparing for work in educational settings.",
           facts: ["Education-related learning", "Teaching and study spaces", "A place for students and instructors"],
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-maclaurin-720x405.jpg", "Exterior of the MacLaurin Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/maclaurin.php")
@@ -132,7 +132,7 @@
         {
           level: 3, id: "ecss", name: "Engineering & Computer Science", icon: "💻", left: 37, top: 68, width: 23, height: 18, labelTop: 57,
           answer: "coding",
-          clues: clue([7988086, 12899157, 9553905, 6963944, 6424590, 34803966, 102061, 5483075], ["Writing computer code", "Code on a screen", "Programmer at work", "Computer programming", "Code on a laptop", "Debugging code", "Programming workspace", "Typing code on a laptop"]),
+          clues: clue([7988086, 12899157, 9553905, 920631, 6424590, 34803966, 102061, 7915211], ["Writing computer code", "Code on a screen", "Programmer at work", "Backlit keyboard keys", "Code on a laptop", "Debugging code", "Programming workspace", "A glowing keyboard"]),
           description: "The Engineering and Computer Science building supports learning and research in computing and engineering. Students use its academic spaces to work on programming, systems, design, and engineering projects.",
           facts: ["Computer science and engineering", "Computing labs and academic spaces", "Programming, design, and projects"],
           photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_ECS_Building.png?width=900", "Exterior of the Engineering & Computer Science building", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_ECS_Building.png")
@@ -140,7 +140,7 @@
         {
           level: 2, id: "bob", name: "Bob Wright Centre", icon: "🔬", left: 62, top: 65, width: 28, height: 19, labelTop: 65,
           answer: "science",
-          clues: clue([6129892, 15831835, 3735786, 8442282, 9243743, 9243728, 9243745, 8532849], ["Laboratory microscope", "Scientist at work", "Chemistry experiment", "Scientific research", "Scientists experimenting", "Scientists using a microscope", "Laboratory research", "Scientific experiment"]),
+          clues: clue([6129892, 15831835, 3735786, 8442282, 9243743, 8495471, 9243745, 34195083], ["Laboratory microscope", "Scientist at work", "Chemistry experiment", "Scientific research", "Scientists experimenting", "Stargazing with a telescope", "Laboratory research", "A telescope under the stars"]),
           description: "The Bob Wright Centre is part of UVic's science and research environment. It supports learning and research in areas such as physics and astronomy, with spaces used by students, instructors, and researchers.",
           facts: ["Science and research spaces", "Learning and collaboration", "Connected with UVic's science community"],
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-bwc-720x405.jpg", "Exterior of the Bob Wright Centre", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/bob-wright-centre-ocean-earth-and-atmospheric-sciences.php")
@@ -148,7 +148,7 @@
         {
           level: 7, id: "jcc", name: "Jamie Cassels Centre", icon: "🎤", left: 40, top: 13, width: 18, height: 16, labelTop: 67,
           answer: "events",
-          clues: clue([37805464, 7431367, 19234633, 35120738, 9001997, 38756923, 5192291, 13899690], ["Live performance", "Singer with microphone", "Event crowd", "People celebrating", "Stage ready for a performance", "Live concert", "Audience at a concert", "Crowd at a live event"]),
+          clues: clue([37805464, 7431367, 19234633, 35120738, 9001997, 8065844, 8516711, 796606], ["Live performance", "Singer with microphone", "Event crowd", "People celebrating", "Stage ready for a performance", "Confetti over a cheering crowd", "Scattered confetti", "Balloons and confetti"]),
           description: "The Jamie Cassels Centre is a central campus venue used for a range of university activities and gatherings. Its event spaces help bring students, faculty, and visitors together.",
           facts: ["Meetings and gatherings", "University events", "A recognizable campus landmark"],
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-jamie-cassels-720x405.jpg", "Exterior of the Jamie Cassels Centre", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/jamie-cassels-centre.php")

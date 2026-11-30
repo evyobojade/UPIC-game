@@ -304,7 +304,7 @@
     const q = api.trivia[b.id];
     const content = document.createElement("div");
     content.className = "trivia-modal-content";
-    content.append(say("activity-intro", `You unlocked ${b.name}. Answer this question about it to earn 💡 +1 hint. Tip: the answer is in its Building information.`));
+    content.append(say("activity-intro", `You unlocked ${b.name}. Answer this question about it to earn 💡 +1 hint and 🪙 5 coins. Tip: the answer is in its Building information.`));
     content.append(say("trivia-question", q.question));
     const choices = document.createElement("div");
     choices.className = "trivia-choices";
@@ -323,6 +323,7 @@
         choices.querySelectorAll("button").forEach(option => { option.disabled = true; });
         feedback.className = "trivia-feedback correct";
         triviaDone.push(b.id); saveTriviaDone();
+        document.dispatchEvent(new CustomEvent("upic:trivia-correct", { detail: { building: b } }));
         // Trivia can push hints past the usual 3 (up to 5), so it stays worth doing (playtest: hints felt pointless).
         if (api.addHint(5)) {
           playSparkle();
