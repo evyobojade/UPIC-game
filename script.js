@@ -98,7 +98,7 @@
       const realBuildingPhoto = (image, caption, credit, source) => ({ image, caption, credit, source });
       const buildings = [
         {
-          level: 1, id: "mcpherson", name: "McPherson Library", icon: "📚", left: 68, top: 41, width: 21, height: 16, labelTop: 63,
+          level: 1, id: "mcpherson", name: "McPherson Library", icon: "📚", left: 65.9, top: 40.6, width: 13.1, height: 14.1, labelTop: 55,
           answer: "reading",
           clues: clue([11954964, 9158359, 40249095, 3832026, 6550123, 320265, 10803232, 267582], ["Reading in a library", "Reading a book", "A quiet library", "Marking a page with a bookmark", "Reading beside bookshelves", "A book with a red bookmark", "Reading in a vintage library", "Glasses resting on an open book"]),
           description: "The McPherson Library is UVic's main library and an important place for study and research. Students can use library collections, research support, study spaces, and resources for their coursework.",
@@ -106,7 +106,7 @@
           photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_McPherson_Library.jpg?width=900", "Exterior of McPherson Library", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_McPherson_Library.jpg")
         },
         {
-          level: 5, id: "cornett", name: "Cornett Building", icon: "🧠", left: 10, top: 38, width: 24, height: 16, labelTop: 62,
+          level: 5, id: "cornett", name: "Cornett Building", icon: "🧠", left: 39.8, top: 24.2, width: 10.7, height: 14.9, labelTop: 55,
           answer: "mind",
           clues: illustratedClues("mind", ["A brain and its thoughts", "A thinking face", "A bright idea", "Solving a problem", "The human brain", "A reflective expression", "An idea taking shape", "A problem-solving grid"]),
           description: "The Cornett Building houses academic spaces used by departments in the humanities and social sciences. It is a place where students explore people, behaviour, communication, and ideas.",
@@ -114,7 +114,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-cornett-720x405.jpg", "Exterior of the Cornett Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/cornett.php")
         },
         {
-          level: 6, id: "strong", name: "David Strong Building", icon: "📘", left: 18, top: 22, width: 21, height: 17, labelTop: 61,
+          level: 6, id: "strong", name: "David Strong Building", icon: "📘", left: 37.4, top: 14.4, width: 11, height: 9.4, labelTop: 40,
           answer: "study",
           clues: clue([8199762, 9572464, 5234735, 6549368, 3832033, 8553917, 8423404, 6958536], ["Students studying", "Library study", "Study partners", "Study materials", "Sticky notes marking pages", "Highlighting notes", "Classroom discussion", "Highlighting a textbook"]),
           description: "The David Strong Building is an academic building on UVic's campus. Students use campus learning spaces to attend classes, work on assignments, and meet with classmates.",
@@ -122,7 +122,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-dsb-720x405.jpg", "Exterior of the David Strong Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/david-strong.php")
         },
         {
-          level: 4, id: "maclaurin", name: "MacLaurin Building", icon: "✏️", left: 11, top: 56, width: 22, height: 15, labelTop: 59,
+          level: 4, id: "maclaurin", name: "MacLaurin Building", icon: "✏️", left: 29.5, top: 50.8, width: 11.2, height: 12.7, labelTop: 55,
           answer: "teach",
           clues: clue([8923154, 5212342, 5212337, 301943, 8923076, 256520, 8923042, 265076], ["Teacher in class", "Teaching students", "Classroom lesson", "A desk with a red apple", "Teacher helping students", "An apple on a stack of books", "Teacher guiding a lesson", "ABC on a chalkboard"]),
           description: "The MacLaurin Building is closely associated with education and learning at UVic. It includes spaces used for teaching, studying, and preparing for work in educational settings.",
@@ -130,7 +130,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-maclaurin-720x405.jpg", "Exterior of the MacLaurin Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/maclaurin.php")
         },
         {
-          level: 3, id: "ecss", name: "Engineering & Computer Science", icon: "💻", left: 37, top: 68, width: 23, height: 18, labelTop: 57,
+          level: 3, id: "ecss", name: "Engineering & Computer Science", icon: "💻", left: 48.9, top: 77.3, width: 14.3, height: 18.3, labelTop: 30,
           answer: "coding",
           clues: clue([7988086, 12899157, 9553905, 920631, 6424590, 34803966, 102061, 7915211], ["Writing computer code", "Code on a screen", "Programmer at work", "Backlit keyboard keys", "Code on a laptop", "Debugging code", "Programming workspace", "A glowing keyboard"]),
           description: "The Engineering and Computer Science building supports learning and research in computing and engineering. Students use its academic spaces to work on programming, systems, design, and engineering projects.",
@@ -138,7 +138,7 @@
           photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_ECS_Building.png?width=900", "Exterior of the Engineering & Computer Science building", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_ECS_Building.png")
         },
         {
-          level: 2, id: "bob", name: "Bob Wright Centre", icon: "🔬", left: 62, top: 65, width: 28, height: 19, labelTop: 65,
+          level: 2, id: "bob", name: "Bob Wright Centre", icon: "🔬", left: 67.7, top: 62.5, width: 11, height: 14, labelTop: 55,
           answer: "science",
           clues: clue([6129892, 15831835, 3735786, 8442282, 9243743, 8495471, 9243745, 34195083], ["Laboratory microscope", "Scientist at work", "Chemistry experiment", "Scientific research", "Scientists experimenting", "Stargazing with a telescope", "Laboratory research", "A telescope under the stars"]),
           description: "The Bob Wright Centre is part of UVic's science and research environment. It supports learning and research in areas such as physics and astronomy, with spaces used by students, instructors, and researchers.",
@@ -146,7 +146,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-bwc-720x405.jpg", "Exterior of the Bob Wright Centre", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/bob-wright-centre-ocean-earth-and-atmospheric-sciences.php")
         },
         {
-          level: 7, id: "jcc", name: "Jamie Cassels Centre", icon: "🎤", left: 40, top: 13, width: 18, height: 16, labelTop: 67,
+          level: 7, id: "jcc", name: "Jamie Cassels Centre", icon: "🎤", left: 50.6, top: 7.9, width: 15.1, height: 19, labelTop: 78,
           answer: "events",
           clues: clue([37805464, 7431367, 19234633, 35120738, 9001997, 8065844, 8516711, 796606], ["Live performance", "Singer with microphone", "Event crowd", "People celebrating", "Stage ready for a performance", "Confetti over a cheering crowd", "Scattered confetti", "Balloons and confetti"]),
           description: "The Jamie Cassels Centre is a central campus venue used for a range of university activities and gatherings. Its event spaces help bring students, faculty, and visitors together.",
@@ -154,7 +154,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-jamie-cassels-720x405.jpg", "Exterior of the Jamie Cassels Centre", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/jamie-cassels-centre.php")
         },
         {
-          level: 8, id: "cle", name: "Clearihue Building", icon: "🌎", left: 58, top: 20, width: 18, height: 18, labelTop: 68,
+          level: 8, id: "cle", name: "Clearihue Building", icon: "🌎", left: 59.9, top: 25.6, width: 11.2, height: 14.2, labelTop: 55,
           answer: "language",
           clues: illustratedClues("language", ["Letters and speech", "Languages around the world", "A dictionary", "Letters and alphabets", "A conversation", "A world of languages", "Word definitions", "Writing systems"]),
           description: "Clearihue is associated with humanities teaching at UVic, including language-related learning. Its classrooms and academic spaces support students studying languages, literature, and other humanities subjects.",

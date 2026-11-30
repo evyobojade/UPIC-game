@@ -4,7 +4,7 @@
 1. Extract this folder.
 2. Open the folder in Visual Studio 2022 (File → Open → Folder), or open `index.html` in your browser.
 3. Keep `index.html`, `style.css`, `script.js`, and the `assets` folder together.
-4. The new campus illustration is `assets/campus-map-hd.png`.
+4. The campus illustration is `assets/campus-map-uvic.svg` (real UVic layout, traced from UVic's Nov 2025 campus map). The older `assets/campus-map-hd.png` is no longer used.
 
 The map artwork is a background image. The building labels, clickable hotspots, progress counter, locked/unlocked states, and character remain HTML/CSS/JavaScript elements.
 
@@ -77,3 +77,9 @@ Changes made from the alpha playtest report:
 - **Coins and avatar shop (`rewards.js`):** players earn 🪙 10 coins per solved puzzle and 5 per building trivia answer (each paid once). The 🪙 button in the top bar opens a shop with four avatars that walk the map: First-year student (free), Campus bunny (20), Late-night raccoon (40), Legendary graduate (60). The full game pays exactly 120 coins, enough for all of them. Purchases are saved in the browser and cleared by "Reset map progress".
 - **More varied clue photos:** in the six photo-based puzzles, 2–3 repetitive photos were replaced with indirect clues (Pexels, free licence): glasses on a book and bookmarks for *reading*; highlighters and sticky notes for *study*; a chalkboard and apples for *teach*; glowing keyboards for *coding*; telescopes for *science* (fits Bob Wright's astronomy); and balloons and confetti for *events*, which also hint that the answer is plural.
 - **Not done yet:** redrawing the map to match UVic's real layout.
+
+
+## Step 3 — real UVic map
+- New vector map `assets/campus-map-uvic.svg`: Ring Road, The Quad, Petch Fountain, walkways, Finnerty Gardens, Cunningham Woods, Mystic Vale, residences and parking, drawn from UVic's official campus map.
+- The 8 level buildings sit in their real spots (each with its own roof colour); clickable spots and labels were moved to match.
+- Level order is unchanged (it already followed the real clockwise route from McPherson).
