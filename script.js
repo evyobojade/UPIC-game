@@ -1,6 +1,6 @@
 (() => {
       "use strict";
-      const progressStorageKey = "u-pic-unlocked-levels";
+      const progressStorageKey = "u-pic-unlocked-levels-clockwise-v1"; // levels renumbered clockwise after alpha playtest
       const progressInitKey = "u-pic-level-progression-v3";
       const legacyStorageKey = "u-pic-mcpherson-unlocked";
       const audioStorageKey = "u-pic-audio-settings";
@@ -106,7 +106,7 @@
           photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_McPherson_Library.jpg?width=900", "Exterior of McPherson Library", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_McPherson_Library.jpg")
         },
         {
-          level: 2, id: "cornett", name: "Cornett Building", icon: "🧠", left: 10, top: 38, width: 24, height: 16, labelTop: 62,
+          level: 5, id: "cornett", name: "Cornett Building", icon: "🧠", left: 10, top: 38, width: 24, height: 16, labelTop: 62,
           answer: "mind",
           clues: illustratedClues("mind", ["A brain and its thoughts", "A thinking face", "A bright idea", "Solving a problem", "The human brain", "A reflective expression", "An idea taking shape", "A problem-solving grid"]),
           description: "The Cornett Building houses academic spaces used by departments in the humanities and social sciences. It is a place where students explore people, behaviour, communication, and ideas.",
@@ -114,7 +114,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-cornett-720x405.jpg", "Exterior of the Cornett Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/cornett.php")
         },
         {
-          level: 3, id: "strong", name: "David Strong Building", icon: "📘", left: 18, top: 22, width: 21, height: 17, labelTop: 61,
+          level: 6, id: "strong", name: "David Strong Building", icon: "📘", left: 18, top: 22, width: 21, height: 17, labelTop: 61,
           answer: "study",
           clues: clue([8199762, 9572464, 5234735, 6549368, 8197511, 37810244, 8423404, 8199160], ["Students studying", "Library study", "Study partners", "Study materials", "Students in a classroom", "Students collaborating", "Classroom discussion", "Students learning together"]),
           description: "The David Strong Building is an academic building on UVic's campus. Students use campus learning spaces to attend classes, work on assignments, and meet with classmates.",
@@ -130,7 +130,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-maclaurin-720x405.jpg", "Exterior of the MacLaurin Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/maclaurin.php")
         },
         {
-          level: 5, id: "ecss", name: "Engineering & Computer Science", icon: "💻", left: 37, top: 68, width: 23, height: 18, labelTop: 57,
+          level: 3, id: "ecss", name: "Engineering & Computer Science", icon: "💻", left: 37, top: 68, width: 23, height: 18, labelTop: 57,
           answer: "coding",
           clues: clue([7988086, 12899157, 9553905, 6963944, 6424590, 34803966, 102061, 5483075], ["Writing computer code", "Code on a screen", "Programmer at work", "Computer programming", "Code on a laptop", "Debugging code", "Programming workspace", "Typing code on a laptop"]),
           description: "The Engineering and Computer Science building supports learning and research in computing and engineering. Students use its academic spaces to work on programming, systems, design, and engineering projects.",
@@ -138,7 +138,7 @@
           photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_ECS_Building.png?width=900", "Exterior of the Engineering & Computer Science building", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_ECS_Building.png")
         },
         {
-          level: 6, id: "bob", name: "Bob Wright Centre", icon: "🔬", left: 62, top: 65, width: 28, height: 19, labelTop: 65,
+          level: 2, id: "bob", name: "Bob Wright Centre", icon: "🔬", left: 62, top: 65, width: 28, height: 19, labelTop: 65,
           answer: "science",
           clues: clue([6129892, 15831835, 3735786, 8442282, 9243743, 9243728, 9243745, 8532849], ["Laboratory microscope", "Scientist at work", "Chemistry experiment", "Scientific research", "Scientists experimenting", "Scientists using a microscope", "Laboratory research", "Scientific experiment"]),
           description: "The Bob Wright Centre is part of UVic's science and research environment. It supports learning and research in areas such as physics and astronomy, with spaces used by students, instructors, and researchers.",
@@ -162,6 +162,8 @@
           photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_Clearihue_Building.jpg?width=900", "Exterior of the Clearihue Building", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_Clearihue_Building.jpg")
         }
       ];
+
+      buildings.sort((a, b) => a.level - b.level);
 
       const campusTrivia = {
         mcpherson: { question: "What is the McPherson Library especially useful for?", choices: ["Study and research", "Athletic training", "Dining services"], answer: 0, fact: "The library offers collections, research support, and study spaces." },
@@ -535,7 +537,7 @@
           const rawHints = localStorage.getItem(hintStorageKey);
           if (rawHints !== null) {
             const savedHints = Number(rawHints);
-            if (Number.isInteger(savedHints) && savedHints >= 0 && savedHints <= 3) hints = savedHints;
+            if (Number.isInteger(savedHints) && savedHints >= 0 && savedHints <= 5) hints = savedHints; // up to 5 with trivia bonus hints
           }
           const savedExploration = JSON.parse(localStorage.getItem(exploredStorageKey) || "[]");
           if (Array.isArray(savedExploration)) {
@@ -574,16 +576,17 @@
       }
 
       function pickClues(building, setIndex = 0) {
-        // Each building has eight curated photos. Show one set of four at a time.
-        const start = setIndex * 4;
-        const set = shuffled(building.clues.slice(start, start + 4));
-        if (building.photo) {
-          // Keep one real-life building photo visible in every clue set.
-          if (set.length >= 4) set[set.length - 1] = building.photo;
-          else set.push(building.photo);
-        }
-        return set;
+        // Playtest fix: draw a fresh random mix of the eight curated photos each time (and on every swap),
+        // avoiding the photos currently on screen, instead of two fixed sets of four.
+        const onScreen = new Set((typeof displayedClues !== "undefined" && displayedClues ? displayedClues : []).map(clue => clue.image));
+        const fresh = building.clues.filter(clue => !onScreen.has(clue.image));
+        const pool = fresh.length >= 3 ? fresh : building.clues;
+        const count = building.photo ? 3 : 4;
+        const set = shuffled(pool).slice(0, count);
+        if (building.photo) set.push(building.photo); // keep one real building photo in every set
+        return shuffled(set);
       }
+
 
       function startLevel(level) {
         const building = buildings.find(item => item.level === level);
@@ -850,7 +853,7 @@
           return counts;
         }, {});
         const distractorPool = [..."abcdefghijklmnopqrstuvwxyz"].filter(letter => !requiredCounts[letter]);
-        const distractors = shuffled(distractorPool).slice(0, 5);
+        const distractors = shuffled(distractorPool).slice(0, Math.min(10, 2 + activeBuilding.level)); // playtest fix: later levels add more decoy letters
         keyboardTiles = shuffled([...answerLetters, ...distractors]);
         const availableCounts = keyboardTiles.reduce((counts, letter) => {
           counts[letter] = (counts[letter] || 0) + 1;
@@ -1125,7 +1128,7 @@
           unlockedLevels.add(activeBuilding.level);
           levelSolved = true;
           const hintsBeforeReward = hints;
-          hints = Math.min(3, hints + 1);
+          hints = Math.max(hints, Math.min(3, hints + 1)); // never removes trivia bonus hints
           const earnedHint = hints > hintsBeforeReward;
           saveHintState();
           saveProgress();
@@ -1356,6 +1359,31 @@
         if (buildingModal.classList.contains("open") || winModal.classList.contains("open") || settingsModal.classList.contains("open") || tourBackdrop.classList.contains("open")) return;
       });
 
+      // Playtest fix: laptop players can type answers on their physical keyboard.
+      document.addEventListener("keydown", event => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (!document.getElementById("game-page").classList.contains("active")) return;
+        if (document.querySelector(".building-modal.open, .win-modal.open, #activity-modal.open, .wallet-modal.open") || tourBackdrop.classList.contains("open")) return;
+        if (levelSolved) return;
+        const key = event.key.toLowerCase();
+        if (/^[a-z]$/.test(key)) {
+          const index = keyboardTiles.findIndex((letter, i) => letter === key && !keyboardSelections.includes(i));
+          if (index >= 0) { event.preventDefault(); selectKeyboardKey(index); }
+          else setStatus(`There's no "${key.toUpperCase()}" tile left for this word.`, "");
+        } else if (event.key === "Backspace") {
+          let last = -1;
+          userLetters.forEach((letter, i) => { if (letter && !hintedLetters[i]) last = i; });
+          if (last >= 0) {
+            event.preventDefault();
+            userLetters[last] = "";
+            keyboardSelections[last] = null;
+            setStatus("", "");
+            renderSlots();
+            renderKeyboard();
+          }
+        }
+      });
+
       // Small API used by wallet.js (Campus Wallet, grey map reveal, celebrations).
       window.UPic = {
         buildings,
@@ -1370,8 +1398,8 @@
         closeMenu,
         trivia: campusTrivia,
         hintCount: () => hints,
-        addHint: () => {
-          if (hints >= 3) return false;
+        addHint: (max = 3) => {
+          if (hints >= max) return false;
           hints += 1;
           saveHintState();
           document.getElementById("hint-count").textContent = String(hints);
@@ -1380,7 +1408,10 @@
           return true;
         },
         openActivityModal,
-        activityText
+        activityText,
+        travelTo: building => travelToBuilding(building),
+        nextUnsolved: fromLevel => nextUnsolvedBuilding(fromLevel),
+        startLevel: level => startLevel(level)
       };
 
       activeBuilding = buildings[0];

@@ -101,6 +101,7 @@
       delete revealProgress[b.id];
       renderMapColour();
       if (api.unlockedCount() === total) campusComplete();
+      else afterReveal(b);
     };
     if (reduceMotion) { finish(); return; }
     playSparkle();
@@ -262,86 +263,88 @@
   statHints.title = "Discovery hints collected";
   hud.append(statBuildings, statHints);
 
-  /* ---------- Trivia for hints (top bar): up to 3 hints per hour ---------- */
-  const TRIVIA_HINTS_PER_HOUR = 3;
-  const triviaKey = "u-pic-trivia-hint-times-v1";
-  const HOUR = 60 * 60 * 1000;
-  const recentTriviaHints = () => {
-    let times = [];
-    try { times = JSON.parse(localStorage.getItem(triviaKey) || "[]"); } catch (e) { times = []; }
-    const now = Date.now();
-    return (Array.isArray(times) ? times : []).filter(t => now - t < HOUR);
+  /* ---------- Trivia about the building you just unlocked (playtest fix) ----------
+     Players said trivia felt random and out of place. Now each unlocked building has one question,
+     answerable from its Building information, worth +1 hint. The top-bar button pulses when one is waiting. */
+  const triviaDoneKey = "u-pic-building-trivia-done-v1";
+  const lastUnlockedKey = "u-pic-last-unlocked-v1";
+  const readList = key => { try { const v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+  let triviaDone = readList(triviaDoneKey);
+  let lastUnlocked = null;
+  try { lastUnlocked = localStorage.getItem(lastUnlockedKey); } catch (e) { lastUnlocked = null; }
+  const saveTriviaDone = () => { try { localStorage.setItem(triviaDoneKey, JSON.stringify(triviaDone)); } catch (e) { /* session only */ } };
+  const pendingTrivia = () => {
+    const waiting = api.buildings.filter(b => api.isUnlocked(b.level) && api.trivia[b.id] && !triviaDone.includes(b.id));
+    return waiting.find(b => b.id === lastUnlocked) || waiting[0] || null;
   };
-  const saveTriviaHints = times => { try { localStorage.setItem(triviaKey, JSON.stringify(times)); } catch (e) { /* session only */ } };
-  const triviaLeft = () => Math.max(0, TRIVIA_HINTS_PER_HOUR - recentTriviaHints().length);
-  const minutesUntilNext = () => {
-    const times = recentTriviaHints();
-    if (times.length < TRIVIA_HINTS_PER_HOUR) return 0;
-    return Math.max(1, Math.ceil((Math.min(...times) + HOUR - Date.now()) / 60000));
-  };
+  const shortName = b => b.name.replace(/ (Building|Library|Centre)$/, "").replace("Engineering & Computer Science", "ECS");
   const triviaBtn = el("button", "wallet-launcher trivia-launcher");
   triviaBtn.type = "button";
-  triviaBtn.setAttribute("aria-label", "Answer campus trivia to earn a hint");
   hud.append(triviaBtn);
   function renderTriviaBtn() {
-    const left = triviaLeft();
-    triviaBtn.innerHTML = left
-      ? `🧠<span class="wallet-label"> Trivia: earn a hint</span> <span class="trivia-count">${left} left</span>`
-      : `🧠<span class="wallet-label"> Trivia</span> <span class="trivia-count">${minutesUntilNext()} min</span>`;
+    const b = pendingTrivia();
+    triviaBtn.classList.toggle("trivia-ready", Boolean(b));
+    triviaBtn.innerHTML = b
+      ? `🧠<span class="wallet-label"> Trivia: ${shortName(b)}</span> <span class="trivia-count">+1 hint</span>`
+      : `🧠<span class="wallet-label"> Trivia</span> <span class="trivia-count">${api.unlockedCount() ? "done" : "locked"}</span>`;
+    triviaBtn.setAttribute("aria-label", b ? `Answer a trivia question about ${b.name} to earn a hint` : "Campus trivia: unlock a building to get a question");
   }
   renderTriviaBtn();
-  setInterval(renderTriviaBtn, 30000);
-  let lastQuestionId = null;
 
   function openTopTrivia() {
-    const unlocked = api.buildings.filter(b => api.isUnlocked(b.level) && api.trivia[b.id]);
     const say = (cls, text) => api.activityText("p", cls, text);
-    if (!unlocked.length) {
-      api.openActivityModal("Trivia for hints", "Unlock a building first", say("activity-intro", "Solve the Level 1 picture puzzle to unlock your first building. Then come back here to answer trivia about it and earn hints."));
+    const b = pendingTrivia();
+    if (!b) {
+      api.openActivityModal("Campus trivia", api.unlockedCount() ? "All caught up" : "Unlock a building first",
+        say("activity-intro", api.unlockedCount()
+          ? "You've answered the trivia for every building you've unlocked. Solve another level to unlock a new question."
+          : "Solve a picture puzzle to unlock a building. Each building you unlock comes with one trivia question worth +1 hint."));
       return;
     }
-    const left = triviaLeft();
-    if (!left) {
-      api.openActivityModal("Trivia for hints", "Come back soon", say("activity-intro", `You've earned all ${TRIVIA_HINTS_PER_HOUR} trivia hints for this hour. More trivia unlocks in about ${minutesUntilNext()} minute${minutesUntilNext() === 1 ? "" : "s"}.`));
-      return;
-    }
-    let pool = unlocked.filter(b => b.id !== lastQuestionId);
-    if (!pool.length) pool = unlocked;
-    const b = pool[Math.floor(Math.random() * pool.length)];
-    lastQuestionId = b.id;
     const q = api.trivia[b.id];
     const content = document.createElement("div");
     content.className = "trivia-modal-content";
-    content.append(say("activity-intro", `Answer correctly to earn 💡 +1 hint (${left} of ${TRIVIA_HINTS_PER_HOUR} left this hour). About ${b.name}: ${q.question}`));
+    content.append(say("activity-intro", `You unlocked ${b.name}. Answer this question about it to earn 💡 +1 hint. Tip: the answer is in its Building information.`));
+    content.append(say("trivia-question", q.question));
     const choices = document.createElement("div");
     choices.className = "trivia-choices";
     const feedback = say("trivia-feedback", "");
-    q.choices.forEach((choice, index) => {
-      const button = api.activityText("button", "trivia-choice", choice);
+    // Show the options in random order (the answer is not always first).
+    const order = q.choices.map((c, i) => i).sort(() => Math.random() - 0.5);
+    order.forEach(index => {
+      const button = api.activityText("button", "trivia-choice", q.choices[index]);
       button.type = "button";
       button.addEventListener("click", () => {
         if (index !== q.answer) {
-          feedback.textContent = "Not quite. Try again!";
+          feedback.textContent = "Not quite. Even fourth-years mix these up! Try again, or peek at the building info.";
           feedback.className = "trivia-feedback try-again";
           return;
         }
         choices.querySelectorAll("button").forEach(option => { option.disabled = true; });
         feedback.className = "trivia-feedback correct";
-        if (api.addHint()) {
-          const times = recentTriviaHints(); times.push(Date.now()); saveTriviaHints(times);
+        triviaDone.push(b.id); saveTriviaDone();
+        // Trivia can push hints past the usual 3 (up to 5), so it stays worth doing (playtest: hints felt pointless).
+        if (api.addHint(5)) {
           playSparkle();
-          feedback.textContent = `Correct! +1 hint. You now have ${api.hintCount()}/3 hints. ${q.fact}`;
+          feedback.textContent = `Correct! +1 bonus hint (you now have ${api.hintCount()}). ${q.fact}`;
         } else {
-          feedback.textContent = `Correct! Your hints are already full (3/3), so save this one for later. ${q.fact}`;
+          feedback.textContent = `Correct! You already have the maximum of 5 hints. ${q.fact}`;
         }
         renderTriviaBtn();
       });
       choices.append(button);
     });
-    content.append(choices, feedback);
-    api.openActivityModal("Trivia for hints", "Learn something about UVic", content);
+    const peek = api.activityText("button", "trivia-peek", "📖 Read the building info first");
+    peek.type = "button";
+    peek.addEventListener("click", () => {
+      const close = document.getElementById("activity-modal-close");
+      if (close) close.click();
+      api.openBuilding(b);
+    });
+    content.append(choices, feedback, peek);
+    api.openActivityModal("Trivia for a hint", b.name, content);
   }
-  triviaBtn.addEventListener("click", openTopTrivia);
+  triviaBtn.addEventListener("click", () => { stopTip(); openTopTrivia(); });
   if (SHOW_COLLECTION) hud.append(launcher);
   if (topbar) topbar.appendChild(hud);
   else if (campusMap) campusMap.appendChild(launcher);
@@ -492,9 +495,70 @@
     }
   }
 
+  /* ---------- After a building colours in: guide to the next level, first-time map tour ---------- */
+  const tourKey = "u-pic-map-tour-seen-v1";
+  let tourSeen = false;
+  try { tourSeen = localStorage.getItem(tourKey) === "1"; } catch (e) { tourSeen = false; }
+  let tip = null;
+  function stopTip() { if (tip) { tip.cleanup(); tip = null; } }
+  function showTip(target, text, step, steps, onNext) {
+    stopTip();
+    if (!target) { onNext(); return; }
+    const box = el("div", "upic-tip");
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-live", "polite");
+    box.innerHTML = `<p class="upic-tip-step">Tip ${step} of ${steps}</p><p class="upic-tip-text"></p><div class="upic-tip-actions"><button type="button" class="upic-tip-skip">Skip tour</button><button type="button" class="upic-tip-next">${step === steps ? "Got it" : "Next"}</button></div>`;
+    box.querySelector(".upic-tip-text").textContent = text;
+    document.body.appendChild(box);
+    target.classList.add("upic-tip-target");
+    const place = () => {
+      const r = target.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+      let top = r.bottom + 12, left = r.left + r.width / 2 - bw / 2;
+      if (top + bh > window.innerHeight - 8) top = r.top - bh - 12;
+      left = Math.max(8, Math.min(left, window.innerWidth - bw - 8));
+      box.style.top = `${Math.max(8, top)}px`; box.style.left = `${left}px`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    tip = { cleanup: () => { window.removeEventListener("resize", place); target.classList.remove("upic-tip-target"); box.remove(); } };
+    box.querySelector(".upic-tip-next").addEventListener("click", () => { stopTip(); onNext(); });
+    box.querySelector(".upic-tip-skip").addEventListener("click", () => { stopTip(); endTour(); });
+    box.querySelector(".upic-tip-next").focus();
+  }
+  function endTour() { tourSeen = true; try { localStorage.setItem(tourKey, "1"); } catch (e) { /* ignore */ } }
+  const spotFor = b => document.querySelectorAll(".map-hotspot")[api.buildings.indexOf(b)];
+
+  function afterReveal(b) {
+    const next = api.nextUnsolved(b.level);
+    const guide = () => { if (next && mapIsVisible()) api.travelTo(next); };
+    if (tourSeen || !mapIsVisible()) { setTimeout(guide, 350); return; }
+    // First time back on the map: a three-step tour of what the map is for (playtest fix).
+    showTip(spotFor(b), `${b.name} is back in colour! Tap any unlocked building to read its information, which also holds your trivia answers.`, 1, 3, () =>
+      showTip(triviaBtn, `Each building you unlock comes with one trivia question. Answer it to earn 💡 +1 hint for harder puzzles.`, 2, 3, () => {
+        guide();
+        setTimeout(() => showTip(next ? spotFor(next) : statBuildings, next
+          ? `Levels go clockwise around campus. Your guide is walking to Level ${next.level}, ${next.name}. Press Play when you're ready.`
+          : "You've unlocked every building!", 3, 3, endTour), 900);
+      }));
+  }
+
   /* ---------- Events from script.js ---------- */
   document.addEventListener("upic:unlock", e => {
     const b = e.detail.building;
+    lastUnlocked = b.id;
+    try { localStorage.setItem(lastUnlockedKey, b.id); } catch (err) { /* ignore */ }
+    setTimeout(() => {
+      renderTriviaBtn();
+      // First solve: steer players to the map once, so they see what it offers (playtest: players never opened it).
+      if (!tourSeen) {
+        const nb = document.getElementById("win-next-button"), mb = document.getElementById("win-map-button");
+        if (nb) nb.hidden = true;
+        if (mb) { mb.textContent = "🗺️ See your campus map"; mb.classList.add("gold"); }
+      } else {
+        const mb = document.getElementById("win-map-button");
+        if (mb) { mb.textContent = "View in map"; mb.classList.remove("gold"); }
+      }
+    }, 0);
     if (!collected[b.id]) { collected[b.id] = new Date().toISOString(); saveWallet(); }
     revealProgress[b.id] = 0;                          // keep it grey until the bloom plays
     pendingReveal = b;
@@ -519,8 +583,10 @@
     setTimeout(runPendingReveal, 120);
   });
   document.addEventListener("upic:reset", () => {
-    saveTriviaHints([]);
-    renderTriviaBtn();
+    triviaDone = []; saveTriviaDone();
+    lastUnlocked = null; try { localStorage.removeItem(lastUnlockedKey); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem(tourKey); } catch (e) { /* ignore */ }
+    setTimeout(renderTriviaBtn, 0);
     collected = {};
     saveWallet();
     revealProgress = {};

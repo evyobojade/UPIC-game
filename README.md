@@ -62,3 +62,16 @@ These are the four additional photos used by the Swap Pictures button in each ro
 - **Playful voice:** "Even fourth-years get lost sometimes", "One less building to get lost in", and more.
 - **Layout:** counters in the top bar so nothing covers the map; bigger map; slim building panel (Play + Building info); win popup fits without scrolling.
 - **Files:** `wallet.js`/`wallet.css` (rewards, passport, layout), `discovery.js` (challenges + missions). `script.js` has a small `window.UPic` API and events (`upic:unlock`, `upic:maprender`, `upic:reset`).
+
+
+## Alpha playtest fixes
+
+Changes made from the alpha playtest report:
+
+- **Levels go clockwise (1–8) around the map,** starting at McPherson Library. After each level, the guide walks to the next unsolved building. (Old saved progress is reset, because the level numbers changed.)
+- **"View in map" just shows the map.** The automatic map quiz is off (`AUTO_CHALLENGES` in `discovery.js`).
+- **Trivia is about the building you just unlocked.** The 🧠 button in the top bar pulses when a question is waiting. The answer is in that building's information ("Read the building info first" opens it). Correct answers give +1 bonus hint, up to 5, so trivia stays worth doing even when regular hints are full.
+- **First-time map tour:** after Level 1, the win popup sends players to the map once, and three tips explain building info, trivia and the next level. Shown once; reset with "Reset map progress".
+- **Laptop keyboard:** players can type letters on their physical keyboard. Backspace removes the last letter.
+- **Variety and difficulty:** each puzzle (and each "Swap pictures") draws a random mix of that building's photos, always including the real building photo. Later levels add more decoy letters (10 tiles at Level 1 up to 18 at Level 8).
+- **Not done yet (out of scope for this pass):** redrawing the map to match UVic's real layout, more varied clue photos (needs new images), and an avatar/coins reward.

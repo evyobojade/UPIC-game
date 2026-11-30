@@ -296,3 +296,17 @@ body:has(#map-page.active):not(:has(#game-page.active)) .map-hud {
 }
 .wallet-card.missing .wallet-card-art .wallet-building-photo { display: none; }
 .wallet-card.owned .wallet-card-art.has-building-photo::after { z-index: 1; pointer-events: none; }
+
+/* ---------- Playtest fixes: trivia button attention, map tour tips, trivia modal ---------- */
+.trivia-launcher.trivia-ready { border-color: #2a9464; background: linear-gradient(180deg, #eafff3, #c9f2da); box-shadow: 0 3px 0 #2a9464; animation: triviaPulse 1.6s ease-in-out infinite; }
+@keyframes triviaPulse { 0%, 100% { box-shadow: 0 3px 0 #2a9464, 0 0 0 0 rgb(42 148 100 / 45%); } 50% { box-shadow: 0 3px 0 #2a9464, 0 0 0 9px rgb(42 148 100 / 0%); } }
+.trivia-question { margin: 8px 0 10px; color: #123d70; font-size: 17px; font-weight: 900; line-height: 1.35; }
+.trivia-peek { margin-top: 12px; padding: 8px 14px; border: 1px solid #dce5ef; border-radius: 999px; background: #fff; color: #123d70; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.upic-tip { position: fixed; z-index: 1400; width: min(320px, calc(100vw - 16px)); padding: 14px 16px 12px; border: 2px solid #ffc629; border-radius: 16px; background: #fffdf6; box-shadow: 0 14px 40px rgb(18 61 112 / 30%); animation: discoveryIn .3s ease both; }
+.upic-tip-step { margin: 0 0 4px; color: #a06d00; font-size: 11px; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; }
+.upic-tip-text { margin: 0; color: #123d70; font-size: 14px; font-weight: 700; line-height: 1.45; }
+.upic-tip-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.upic-tip-actions button { height: 32px; padding: 0 14px; border: 1px solid #dce5ef; border-radius: 999px; background: #fff; color: #4c5f76; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.upic-tip-actions .upic-tip-next { border-color: #123d70; background: #123d70; color: #fff; }
+.upic-tip-target { position: relative; z-index: 1300 !important; outline: 4px solid #ffc629 !important; outline-offset: 3px; border-radius: 14px; }
+@media (prefers-reduced-motion: reduce) { .trivia-launcher.trivia-ready, .upic-tip { animation: none !important; } }

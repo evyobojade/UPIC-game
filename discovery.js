@@ -218,7 +218,10 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && challenge && !document.querySelector(".open")) finish(); });
 
   /* ---------- Queue a challenge after each unlock, once the map is in view ---------- */
-  document.addEventListener("upic:unlock", e => { queued = e.detail.building; });
+  // Playtest fix: no automatic map quiz after a level ("View in map" should just show the map).
+  // Set AUTO_CHALLENGES to true to bring the discovery challenges back.
+  const AUTO_CHALLENGES = false;
+  document.addEventListener("upic:unlock", e => { if (AUTO_CHALLENGES) queued = e.detail.building; });
   document.addEventListener("upic:maprender", () => setTimeout(decorateHotspots, 0));
   document.addEventListener("upic:reset", () => {
     discovered = []; saveDiscovered(); queued = null; challengeCount = 0;
