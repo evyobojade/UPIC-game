@@ -220,6 +220,7 @@
     art.setAttribute("style", pieceStyle(b));
     if (owned && b.photo && b.photo.image) {
       const image = el("img", "wallet-building-photo");
+      image.referrerPolicy = "no-referrer"; // some photo hosts refuse requests from other sites
       image.src = b.photo.image;
       image.alt = `Exterior of ${b.name}`;
       image.loading = big ? "eager" : "lazy";
@@ -332,7 +333,7 @@
     const content = document.createElement("div");
     content.className = "trivia-modal-content";
     content.append(say("activity-intro", MISSION
-      ? `🐰 Pip: "Quick debrief before your stamp! What did you learn about ${b.name}?" Correct answers earn 💡 +1 hint and 🪙 5 coins.`
+      ? `🐰 Pip: "You're inside ${b.name}! Before I hand over the guide page, take a guess. Your mission story is a big clue." Correct answers earn 💡 +1 hint and 🪙 5 coins.`
       : `Question ${Math.min(questionNo, CHECKPOINT_EVERY)} of ${CHECKPOINT_EVERY}: you unlocked ${b.name}. Answer to keep playing and earn 💡 +1 hint and 🪙 5 coins. Tip: the answer is in its Building information.`));
     content.append(say("trivia-question", q.question));
     const choices = document.createElement("div");
@@ -346,7 +347,7 @@
       button.addEventListener("click", () => {
         if (index !== q.answer) {
           feedback.textContent = MISSION
-            ? `Not quite: that's a different part of campus. Think back to the mission card and try again.`
+            ? `Not quite: that one belongs to a different building. Think about why you came here, and try again.`
             : "Not quite. Even fourth-years mix these up! Try again, or peek at the building info.";
           button.disabled = true;
           feedback.className = "trivia-feedback try-again";

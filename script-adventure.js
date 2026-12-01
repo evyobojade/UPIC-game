@@ -98,7 +98,7 @@
       const realBuildingPhoto = (image, caption, credit, source) => ({ image, caption, credit, source });
       const buildings = [
         {
-          level: 1, id: "mcpherson", name: "McPherson Library", icon: "📚", left: 65.9, top: 40.6, width: 13.1, height: 14.1, labelTop: 55,
+          level: 1, id: "mcpherson", name: "McPherson Library", icon: "📚", left: 68, top: 41, width: 21, height: 16, labelTop: 63,
           answer: "reading",
           answers: ["reading", "books", "library", "pages"],
           answerClues: { library: [0, 2, 4, 6], pages: [1, 3, 5, 7] },
@@ -108,7 +108,7 @@
           photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_McPherson_Library.jpg?width=900", "Exterior of McPherson Library", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_McPherson_Library.jpg")
         },
         {
-          level: 5, id: "cornett", name: "Cornett Building", icon: "🧠", left: 39.8, top: 24.2, width: 10.7, height: 14.9, labelTop: 55,
+          level: 5, id: "cornett", name: "Cornett Building", icon: "🧠", left: 10, top: 38, width: 24, height: 16, labelTop: 62,
           answer: "mind",
           answers: ["mind", "brain", "think", "ideas"],
           answerClues: { brain: [0, 4], think: [1, 3, 5], ideas: [2, 6] },
@@ -118,7 +118,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-cornett-720x405.jpg", "Exterior of the Cornett Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/cornett.php")
         },
         {
-          level: 6, id: "strong", name: "David Strong Building", icon: "📘", left: 37.4, top: 14.4, width: 11, height: 9.4, labelTop: 40,
+          level: 6, id: "strong", name: "David Strong Building", icon: "📘", left: 18, top: 22, width: 21, height: 17, labelTop: 61,
           answer: "study",
           answers: ["study", "notes", "learn", "homework"],
           answerClues: { notes: [3, 4, 5, 7], homework: [3, 5, 7] },
@@ -128,7 +128,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-dsb-720x405.jpg", "Exterior of the David Strong Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/david-strong.php")
         },
         {
-          level: 4, id: "maclaurin", name: "MacLaurin Building", icon: "✏️", left: 29.5, top: 50.8, width: 11.2, height: 12.7, labelTop: 55,
+          level: 4, id: "maclaurin", name: "MacLaurin Building", icon: "✏️", left: 11, top: 56, width: 22, height: 15, labelTop: 59,
           answer: "teach",
           answers: ["teach", "lesson", "school", "classroom"],
           clues: clue([8923154, 5212342, 5212337, 301943, 8923076, 256520, 8923042, 265076], ["Teacher in class", "Teaching students", "Classroom lesson", "A desk with a red apple", "Teacher helping students", "An apple on a stack of books", "Teacher guiding a lesson", "ABC on a chalkboard"]),
@@ -137,7 +137,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-maclaurin-720x405.jpg", "Exterior of the MacLaurin Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/maclaurin.php")
         },
         {
-          level: 3, id: "ecss", name: "Engineering & Computer Science", icon: "💻", left: 48.9, top: 77.3, width: 14.3, height: 18.3, labelTop: 30,
+          level: 3, id: "ecss", name: "Engineering & Computer Science", icon: "💻", left: 37, top: 68, width: 23, height: 18, labelTop: 57,
           answer: "coding",
           answers: ["coding", "program", "computer", "software"],
           clues: clue([7988086, 12899157, 9553905, 920631, 6424590, 34803966, 102061, 7915211], ["Writing computer code", "Code on a screen", "Programmer at work", "Backlit keyboard keys", "Code on a laptop", "Debugging code", "Programming workspace", "A glowing keyboard"]),
@@ -146,7 +146,7 @@
           photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_ECS_Building.png?width=900", "Exterior of the Engineering & Computer Science building", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_ECS_Building.png")
         },
         {
-          level: 2, id: "bob", name: "Bob Wright Centre", icon: "🔬", left: 67.7, top: 62.5, width: 11, height: 14, labelTop: 55,
+          level: 2, id: "bob", name: "Bob Wright Centre", icon: "🔬", left: 62, top: 65, width: 28, height: 19, labelTop: 65,
           answer: "science",
           answers: ["science", "research", "experiment", "laboratory"],
           answerClues: { experiment: [2, 4, 6], laboratory: [0, 2, 6] },
@@ -156,7 +156,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-bwc-720x405.jpg", "Exterior of the Bob Wright Centre", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/bob-wright-centre-ocean-earth-and-atmospheric-sciences.php")
         },
         {
-          level: 7, id: "jcc", name: "Jamie Cassels Centre", icon: "🎤", left: 50.6, top: 7.9, width: 15.1, height: 19, labelTop: 78,
+          level: 7, id: "jcc", name: "Jamie Cassels Centre", icon: "🎤", left: 40, top: 13, width: 18, height: 16, labelTop: 67,
           answer: "events",
           answers: ["events", "party", "concert", "celebrate"],
           answerClues: { concert: [0, 1, 4], party: [3, 5, 6, 7], celebrate: [3, 5, 6, 7] },
@@ -166,7 +166,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-jamie-cassels-720x405.jpg", "Exterior of the Jamie Cassels Centre", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/jamie-cassels-centre.php")
         },
         {
-          level: 8, id: "cle", name: "Clearihue Building", icon: "🌎", left: 59.9, top: 25.6, width: 11.2, height: 14.2, labelTop: 55,
+          level: 8, id: "cle", name: "Clearihue Building", icon: "🌎", left: 58, top: 20, width: 18, height: 18, labelTop: 68,
           answer: "language",
           answers: ["language", "words", "speech", "alphabet"],
           answerClues: { words: [0, 2, 6], speech: [0, 4], alphabet: [3, 7] },
@@ -189,8 +189,8 @@
         maclaurin: { question: "Besides Education, which school is in the MacLaurin Building?", choices: ["The School of Music", "The School of Earth and Ocean Sciences", "The Faculty of Humanities"], answer: 0, fact: "MacLaurin holds the Faculty of Education and the School of Music. Earth and Ocean Sciences is in the Bob Wright Centre, and Humanities is in Clearihue." },
         ecss: { question: "What does ECS stand for?", choices: ["Engineering and Computer Science", "Environmental and Climate Studies", "Education and Community Services"], answer: 0, fact: "ECS is the Engineering and Computer Science building, where programming labs happen." },
         bob: { question: "What can anyone visit on the 5th floor of the Bob Wright Centre on Wednesday evenings?", choices: ["A free telescope open house", "A student concert", "Drop-in writing tutoring"], answer: 0, fact: "UVic's observatory runs free Wednesday open houses with one of the largest telescopes on a Canadian campus. Writing help is at McPherson's Learning Commons." },
-        jcc: { question: "What was the Jamie Cassels Centre called before 2020?", choices: ["The University Centre", "The Student Union Building", "The Classroom Building"], answer: 0, fact: "It was the University Centre until 2020. The Student Union Building is a different building, and the Classroom Building is now David Strong." },
-        cle: { question: "What makes Clearihue special in UVic history?", choices: ["It's the oldest academic building on campus", "It has the largest telescope on campus", "It opened in 2020"], answer: 0, fact: "Clearihue (1962) is UVic's oldest academic building. Today it holds the Faculty of Humanities and the Computer Help Desk." }
+        jcc: { question: "Which of these is inside the Jamie Cassels Centre?", choices: ["The 1,200-seat Farquhar Auditorium", "UVic's big rooftop telescope", "The Learning Commons"], answer: 0, fact: "The Jamie Cassels Centre (the University Centre until 2020) holds the Farquhar Auditorium, Mystic Market and the Welcome Centre. The telescope is on the Bob Wright Centre, and the Learning Commons is in McPherson." },
+        cle: { question: "Your laptop crashed. What can you find in Clearihue?", choices: ["The Computer Help Desk", "The Farquhar Auditorium", "The School of Music"], answer: 0, fact: "Clearihue has the Computer Help Desk, student computer labs and the Faculty of Humanities. It's also UVic's oldest academic building (1962)." }
       };
 
       function todayKey() {
@@ -612,7 +612,8 @@
         const onScreen = new Set((typeof displayedClues !== "undefined" && displayedClues ? displayedClues : []).map(clue => clue.image));
         const fresh = building.clues.filter(clue => !onScreen.has(clue.image));
         const pool = fresh.length >= 3 ? fresh : building.clues;
-        const count = building.photo ? 3 : 4;
+        const withPhoto = building.photo && !window.UPIC_MISSIONS; // v2 shows the building photo on the mission card instead
+        const count = withPhoto ? 3 : 4;
         // Fairness: when this round's word is only shown by some pictures, at least 2 of them are on screen.
         const support = building.answerClues && building.answerClues[building.answer];
         let set;
@@ -623,7 +624,7 @@
         } else {
           set = shuffled(pool).slice(0, count);
         }
-        if (building.photo) set.push(building.photo); // keep one real building photo in every set
+        if (withPhoto) set.push(building.photo); // keep one real building photo in every set
         return shuffled(set);
       }
 
@@ -642,6 +643,7 @@
         selectedMapBuilding = building;
         levelSolved = false;
         building.answer = pickAnswer(building);
+        document.dispatchEvent(new CustomEvent("upic:levelstart", { detail: { building } }));
         // Hints carry over between levels. The player starts with 3 on a fresh game.
         userLetters = Array(answer().length).fill("");
         hintedLetters = Array(answer().length).fill("");
@@ -1254,6 +1256,7 @@
         const modalCredit = document.getElementById("building-modal-credit");
         if (building.photo) {
           modalImageWrap.hidden = false;
+          modalImage.referrerPolicy = "no-referrer";
           modalImage.src = building.photo.image;
           modalImage.alt = building.photo.caption;
           modalCredit.textContent = building.photo.credit || "";
