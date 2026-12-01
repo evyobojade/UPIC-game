@@ -78,6 +78,7 @@
   const introKey = "u-pic-mission-intro-seen-v1";
   const atKey = "u-pic-mission-at-v1";       // building you're standing at (start of the next route)
   const finalKey = "u-pic-final-best-v1";    // best final-challenge score
+  const orderKey = "u-pic-mission-order-v1"; // order pages were recovered in (draws your route)
   const read = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch (e) { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* session only */ } };
 
@@ -111,6 +112,39 @@
   const card = el("section", "mission-card");
   card.setAttribute("aria-live", "polite");
   arrival.before(card);
+  /* ---------- The map as a page of Pip's guide: paper edge, tape, title, your route and page pins ---------- */
+  let order = read(orderKey, []).filter(id => byId(id) && api.isUnlocked(byId(id).level));
+  api.buildings.forEach(b => { if (api.isUnlocked(b.level) && !order.includes(b.id)) order.push(b.id); });
+  write(orderKey, order);
+  campusMap.classList.add("guide-map");
+  const guideTitle = el("div", "guide-title");
+  guideTitle.innerHTML = `<span>Pip's Campus Guide</span><small>University of Victoria · inside Ring Road</small>`;
+  const tapeA = el("span", "guide-tape guide-tape-a"), tapeB = el("span", "guide-tape guide-tape-b");
+  [guideTitle, tapeA, tapeB].forEach(n => n.setAttribute("aria-hidden", "true"));
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const routeSvg = document.createElementNS(SVGNS, "svg");
+  routeSvg.setAttribute("class", "guide-route"); routeSvg.setAttribute("viewBox", "0 0 100 100");
+  routeSvg.setAttribute("preserveAspectRatio", "none"); routeSvg.setAttribute("aria-hidden", "true");
+  const routeShadow = document.createElementNS(SVGNS, "polyline"); routeShadow.setAttribute("class", "guide-route-shadow");
+  const trail = document.createElementNS(SVGNS, "polyline"); trail.setAttribute("class", "guide-route-line");
+  routeSvg.append(routeShadow, trail);
+  const pins = el("div", "guide-pins"); pins.setAttribute("aria-hidden", "true");
+  campusMap.append(routeSvg, pins, guideTitle, tapeA, tapeB);
+  function drawGuide(animateLast) {
+    const pts = order.map(id => pct(byId(id))).map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
+    routeShadow.setAttribute("points", pts); trail.setAttribute("points", pts);
+    trail.classList.remove("grow"); if (animateLast && order.length > 1) { void trail.getBoundingClientRect(); trail.classList.add("grow"); }
+    pins.replaceChildren();
+    order.forEach((id, i) => {
+      const b = byId(id);
+      const pinEl = el("span", "guide-page-pin", `📄 ${i + 1}`);
+      pinEl.style.left = `${b.left + b.width * 0.82}%`; pinEl.style.top = `${b.top + b.height * 0.08}%`;
+      pinEl.style.setProperty("--tilt", `${(i % 2 ? 1 : -1) * (4 + (i * 3) % 5)}deg`);
+      if (animateLast && i === order.length - 1) pinEl.classList.add("new");
+      pins.append(pinEl);
+    });
+  }
+
   const glow = el("div", "mission-glow"); glow.hidden = true; glow.setAttribute("aria-hidden", "true");
   const pin = el("div", "mission-pin"); pin.hidden = true; pin.setAttribute("aria-hidden", "true");
   campusMap.append(glow, pin);
@@ -461,6 +495,8 @@
     const m = MISSIONS[b.id];
     const copy = document.getElementById("win-copy");
     justFinished = b;
+    if (!order.includes(b.id)) { order.push(b.id); write(orderKey, order); }
+    setTimeout(() => drawGuide(true), 1400); // after the building blooms back into colour
     if (copy && m) setTimeout(() => {
       copy.textContent = `${m.done} One quick question from Pip, then your guide page and your next mission.`;
       const mb = document.getElementById("win-map-button");
@@ -471,6 +507,7 @@
   document.addEventListener("upic:reset", () => {
     found = new Set(); picked = null; write(foundKey, []); write(pickKey, null);
     at = null; write(atKey, null); final = null; document.body.classList.remove("final-mode");
+    order = []; write(orderKey, []); setTimeout(() => drawGuide(false), 0);
     try { localStorage.removeItem(finalKey); } catch (e) { /* ignore */ }
     Object.keys(clueLevel).forEach(k => delete clueLevel[k]);
     try { localStorage.removeItem(introKey); } catch (e) { /* ignore */ }
@@ -490,7 +527,7 @@
     tap, current: () => current() && current().id, isFound: id => found.has(id), finalTarget: () => final && final.list[final.idx].id, startFinal
   };
 
-  decorate(); renderPill(); mountPill(); render();
+  decorate(); renderPill(); mountPill(); render(); drawGuide(false);
   if (at && byId(at) && character) { const c = pct(byId(at)); character.style.left = `${c.x}%`; character.style.top = `${byId(at).top}%`; }
   setTimeout(intro, 400);
 })();

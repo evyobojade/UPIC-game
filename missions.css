@@ -112,7 +112,7 @@
 /* Wide screens: mission card in its own column beside the map, so it never covers a building. */
 @media (min-width: 901px) {
   .mission-mode #map-page .map-frame {
-    --w: min(calc(100vw - 372px), calc((100svh - 74px) * 1.424));
+    --w: min(calc(100vw - 396px), calc((100svh - 92px) * 1.424));
     position: relative !important;
     left: 0 !important;
     transform: none !important;
@@ -131,3 +131,48 @@
 .final-mode #campus-map { cursor: crosshair; }
 .mission-certificate { margin: 0 0 10px; padding: 8px 12px; border: 2px dashed #d4a017; border-radius: 12px; background: #fffbea; color: #6b4e00; font-size: 13px; font-weight: 900; text-align: center; }
 .final-mode .campus-complete-banner { display: none !important; }
+
+/* ---------- The map as a page of Pip's guide ---------- */
+.mission-mode #campus-map.guide-map {
+  outline: 10px solid #fbf3dc;
+  outline-offset: 0;
+  border-radius: 6px;
+  box-shadow: 0 0 0 11px #eadcb8, 0 22px 44px rgb(60 44 10 / 22%), 0 4px 10px rgb(60 44 10 / 12%) !important;
+}
+.guide-title {
+  position: absolute; z-index: 6; top: 2.2%; left: 2%;
+  display: grid; gap: 1px; padding: 7px 14px 8px;
+  border-radius: 4px; background: #fffaf0; box-shadow: 0 3px 8px rgb(60 44 10 / 18%);
+  transform: rotate(-2deg); pointer-events: none;
+}
+.guide-title span { color: #7a3e12; font: 800 clamp(13px, 1.6vw, 20px)/1.1 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; }
+.guide-title small { color: #8a7a5a; font-size: clamp(8px, .8vw, 11px); font-weight: 700; letter-spacing: .02em; }
+.guide-tape { position: absolute; z-index: 7; width: 9%; height: 3.2%; background: rgb(255 236 170 / 75%); box-shadow: 0 1px 3px rgb(0 0 0 / 12%); pointer-events: none; }
+.guide-tape-a { top: -1.4%; right: 6%; transform: rotate(6deg); }
+.guide-tape-b { bottom: -1.4%; left: 7%; transform: rotate(-5deg); }
+
+/* Your route: dashed trail through the pages you've recovered, in order */
+.guide-route { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.guide-route polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.guide-route-shadow { stroke: rgb(255 255 255 / 85%); stroke-width: 9; }
+.guide-route-line { stroke: #d9480f; stroke-width: 4; stroke-dasharray: 10 9; }
+.guide-route-line.grow { animation: routeGrow 1.6s ease-out; }
+@keyframes routeGrow { from { stroke-dashoffset: 400; opacity: .2; } to { stroke-dashoffset: 0; opacity: 1; } }
+
+/* Recovered pages pinned on their buildings */
+.guide-pins { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.guide-page-pin {
+  position: absolute; padding: 3px 7px 4px; border-radius: 3px;
+  background: #fffdf5; box-shadow: 0 2px 5px rgb(60 44 10 / 28%);
+  color: #7a3e12; font: 800 clamp(9px, 1vw, 13px)/1 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  transform: translate(-50%, -50%) rotate(var(--tilt, -4deg));
+}
+.guide-page-pin.new { animation: pagePin .9s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes pagePin { from { transform: translate(-50%, -260%) rotate(-30deg) scale(1.6); opacity: 0; } }
+.final-mode .guide-page-pin, .final-mode .guide-route { display: none; } /* no hints in the final challenge */
+@media (max-width: 700px) {
+  .mission-mode #campus-map.guide-map { outline-width: 6px; box-shadow: 0 0 0 7px #eadcb8, 0 10px 24px rgb(60 44 10 / 20%) !important; }
+  .guide-title { padding: 4px 8px; }
+  .guide-title small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .guide-route-line.grow, .guide-page-pin.new { animation: none; } }
