@@ -83,3 +83,8 @@ Changes made from the alpha playtest report:
 - New vector map `assets/campus-map-uvic.svg`: Ring Road, The Quad, Petch Fountain, walkways, Finnerty Gardens, Cunningham Woods, Mystic Vale, residences and parking, drawn from UVic's official campus map.
 - The 8 level buildings sit in their real spots (each with its own roof colour); clickable spots and labels were moved to match.
 - Level order is unchanged (it already followed the real clockwise route from McPherson).
+
+## Step 4 — playtest follow-ups (Evi)
+- **Rotating answers:** each building has 4 words that fit its pictures (e.g. McPherson: reading / books / library / pages). A different word is picked each time a level is played, so knowing last time's answer doesn't give it away. Any word from the building's list that fills the slots is accepted.
+- **Trivia checkpoints:** after levels 2, 4, 6 and 8 a 2-question checkpoint opens automatically for the two buildings just unlocked. The next level waits until it's answered (wrong answers can retry; "Read the building info first" still works). Each correct answer: +1 hint, +5 coins.
+- **Top bar:** 4 pills that each connect to play: 📘 Passport (buildings unlocked) · 🧠 Trivia (countdown to next checkpoint) · 💡 hints you can use · 🪙 coins / avatar shop. Removed the duplicate "buildings" pill and "hints found" (stuck at 0/8 because discovery challenges are off).

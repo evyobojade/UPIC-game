@@ -100,6 +100,7 @@
         {
           level: 1, id: "mcpherson", name: "McPherson Library", icon: "📚", left: 65.9, top: 40.6, width: 13.1, height: 14.1, labelTop: 55,
           answer: "reading",
+          answers: ["reading", "books", "library", "pages"],
           clues: clue([11954964, 9158359, 40249095, 3832026, 6550123, 320265, 10803232, 267582], ["Reading in a library", "Reading a book", "A quiet library", "Marking a page with a bookmark", "Reading beside bookshelves", "A book with a red bookmark", "Reading in a vintage library", "Glasses resting on an open book"]),
           description: "The McPherson Library is UVic's main library and an important place for study and research. Students can use library collections, research support, study spaces, and resources for their coursework.",
           facts: ["Books, journals, and digital resources", "Individual and group study", "Research help and learning support"],
@@ -108,6 +109,7 @@
         {
           level: 5, id: "cornett", name: "Cornett Building", icon: "🧠", left: 39.8, top: 24.2, width: 10.7, height: 14.9, labelTop: 55,
           answer: "mind",
+          answers: ["mind", "brain", "think", "ideas"],
           clues: illustratedClues("mind", ["A brain and its thoughts", "A thinking face", "A bright idea", "Solving a problem", "The human brain", "A reflective expression", "An idea taking shape", "A problem-solving grid"]),
           description: "The Cornett Building houses academic spaces used by departments in the humanities and social sciences. It is a place where students explore people, behaviour, communication, and ideas.",
           facts: ["Academic departments and classrooms", "Learning about people and ideas", "Teaching and student study"],
@@ -116,6 +118,7 @@
         {
           level: 6, id: "strong", name: "David Strong Building", icon: "📘", left: 37.4, top: 14.4, width: 11, height: 9.4, labelTop: 40,
           answer: "study",
+          answers: ["study", "notes", "learn", "homework"],
           clues: clue([8199762, 9572464, 5234735, 6549368, 3832033, 8553917, 8423404, 6958536], ["Students studying", "Library study", "Study partners", "Study materials", "Sticky notes marking pages", "Highlighting notes", "Classroom discussion", "Highlighting a textbook"]),
           description: "The David Strong Building is an academic building on UVic's campus. Students use campus learning spaces to attend classes, work on assignments, and meet with classmates.",
           facts: ["Academic and teaching spaces", "Student learning", "A place to work on coursework"],
@@ -124,6 +127,7 @@
         {
           level: 4, id: "maclaurin", name: "MacLaurin Building", icon: "✏️", left: 29.5, top: 50.8, width: 11.2, height: 12.7, labelTop: 55,
           answer: "teach",
+          answers: ["teach", "lesson", "school", "classroom"],
           clues: clue([8923154, 5212342, 5212337, 301943, 8923076, 256520, 8923042, 265076], ["Teacher in class", "Teaching students", "Classroom lesson", "A desk with a red apple", "Teacher helping students", "An apple on a stack of books", "Teacher guiding a lesson", "ABC on a chalkboard"]),
           description: "The MacLaurin Building is closely associated with education and learning at UVic. It includes spaces used for teaching, studying, and preparing for work in educational settings.",
           facts: ["Education-related learning", "Teaching and study spaces", "A place for students and instructors"],
@@ -132,6 +136,7 @@
         {
           level: 3, id: "ecss", name: "Engineering & Computer Science", icon: "💻", left: 48.9, top: 77.3, width: 14.3, height: 18.3, labelTop: 30,
           answer: "coding",
+          answers: ["coding", "program", "computer", "software"],
           clues: clue([7988086, 12899157, 9553905, 920631, 6424590, 34803966, 102061, 7915211], ["Writing computer code", "Code on a screen", "Programmer at work", "Backlit keyboard keys", "Code on a laptop", "Debugging code", "Programming workspace", "A glowing keyboard"]),
           description: "The Engineering and Computer Science building supports learning and research in computing and engineering. Students use its academic spaces to work on programming, systems, design, and engineering projects.",
           facts: ["Computer science and engineering", "Computing labs and academic spaces", "Programming, design, and projects"],
@@ -140,6 +145,7 @@
         {
           level: 2, id: "bob", name: "Bob Wright Centre", icon: "🔬", left: 67.7, top: 62.5, width: 11, height: 14, labelTop: 55,
           answer: "science",
+          answers: ["science", "research", "experiment", "astronomy"],
           clues: clue([6129892, 15831835, 3735786, 8442282, 9243743, 8495471, 9243745, 34195083], ["Laboratory microscope", "Scientist at work", "Chemistry experiment", "Scientific research", "Scientists experimenting", "Stargazing with a telescope", "Laboratory research", "A telescope under the stars"]),
           description: "The Bob Wright Centre is part of UVic's science and research environment. It supports learning and research in areas such as physics and astronomy, with spaces used by students, instructors, and researchers.",
           facts: ["Science and research spaces", "Learning and collaboration", "Connected with UVic's science community"],
@@ -148,6 +154,7 @@
         {
           level: 7, id: "jcc", name: "Jamie Cassels Centre", icon: "🎤", left: 50.6, top: 7.9, width: 15.1, height: 19, labelTop: 78,
           answer: "events",
+          answers: ["events", "party", "concert", "celebrate"],
           clues: clue([37805464, 7431367, 19234633, 35120738, 9001997, 8065844, 8516711, 796606], ["Live performance", "Singer with microphone", "Event crowd", "People celebrating", "Stage ready for a performance", "Confetti over a cheering crowd", "Scattered confetti", "Balloons and confetti"]),
           description: "The Jamie Cassels Centre is a central campus venue used for a range of university activities and gatherings. Its event spaces help bring students, faculty, and visitors together.",
           facts: ["Meetings and gatherings", "University events", "A recognizable campus landmark"],
@@ -156,6 +163,7 @@
         {
           level: 8, id: "cle", name: "Clearihue Building", icon: "🌎", left: 59.9, top: 25.6, width: 11.2, height: 14.2, labelTop: 55,
           answer: "language",
+          answers: ["language", "words", "speech", "alphabet"],
           clues: illustratedClues("language", ["Letters and speech", "Languages around the world", "A dictionary", "Letters and alphabets", "A conversation", "A world of languages", "Word definitions", "Writing systems"]),
           description: "Clearihue is associated with humanities teaching at UVic, including language-related learning. Its classrooms and academic spaces support students studying languages, literature, and other humanities subjects.",
           facts: ["Humanities and language learning", "Classrooms and academic spaces", "Study across cultures and ideas"],
@@ -571,6 +579,20 @@
       loadHintState();
       loadEngagementState();
 
+      // Rotating answers (playtest: puzzles felt too easy once you knew the word). Each building has
+      // several words that fit its pictures; a different one is picked each time the level is played.
+      const lastAnswerKey = "u-pic-last-answer-v1";
+      function pickAnswer(building) {
+        const pool = building.answers && building.answers.length ? building.answers : [building.answer];
+        let last = {};
+        try { last = JSON.parse(localStorage.getItem(lastAnswerKey) || "{}") || {}; } catch (e) { last = {}; }
+        const options = pool.filter(word => word !== last[building.id]);
+        const choice = (options.length ? options : pool)[Math.floor(Math.random() * (options.length || pool.length))];
+        last[building.id] = choice;
+        try { localStorage.setItem(lastAnswerKey, JSON.stringify(last)); } catch (e) { /* session only */ }
+        return choice;
+      }
+
       function answer() {
         return activeBuilding.answer;
       }
@@ -596,9 +618,12 @@
           console.warn(`U-pic cannot start locked Level ${level}.`);
           return;
         }
+        // Trivia checkpoint (playtest: trivia was easy to skip). wallet.js decides if one is due.
+        if (window.UPic && typeof window.UPic.gate === "function" && window.UPic.gate(building)) return;
         activeBuilding = building;
         selectedMapBuilding = building;
         levelSolved = false;
+        building.answer = pickAnswer(building);
         // Hints carry over between levels. The player starts with 3 on a fresh game.
         userLetters = Array(answer().length).fill("");
         hintedLetters = Array(answer().length).fill("");
@@ -1124,7 +1149,8 @@
           setStatus("Fill in all the letters before you submit.", "error");
           return;
         }
-        if (guess === solution) {
+        // Another word from this building's list that fits the same slots also counts.
+        if (guess === solution || (activeBuilding.answers || []).includes(guess)) {
           unlockedLevels.add(activeBuilding.level);
           levelSolved = true;
           const hintsBeforeReward = hints;

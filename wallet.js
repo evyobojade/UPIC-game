@@ -100,8 +100,11 @@
     const finish = () => {
       delete revealProgress[b.id];
       renderMapColour();
-      if (api.unlockedCount() === total) campusComplete();
-      else afterReveal(b);
+      if (api.unlockedCount() === total) {
+        // Final checkpoint first, then the campus-complete celebration.
+        if (checkpointOwed()) setTimeout(() => openTopTrivia(campusComplete), 450);
+        else campusComplete();
+      } else afterReveal(b);
     };
     if (reduceMotion) { finish(); return; }
     playSparkle();
@@ -257,11 +260,10 @@
   const topbar = document.querySelector(".topbar");
   const hud = el("div", "map-hud");
   hud.setAttribute("aria-label", "Campus progress");
-  const statBuildings = el("span", "map-hud-stat");
-  statBuildings.title = "Buildings unlocked";
-  const statHints = el("span", "map-hud-stat");
-  statHints.title = "Discovery hints collected";
-  hud.append(statBuildings, statHints);
+  // Playtest fix: the old "buildings" pill repeated the Passport count and "hints found" counted
+  // discovery challenges that no longer run (stuck at 0/8). Now: Passport · Trivia · Hints · Coins.
+  const statHints = el("span", "map-hud-stat hint-stat");
+  statHints.title = "Hints you can use in puzzles. Earn more from trivia checkpoints.";
 
   /* ---------- Trivia about the building you just unlocked (playtest fix) ----------
      Players said trivia felt random and out of place. Now each unlocked building has one question,
@@ -277,34 +279,56 @@
     const waiting = api.buildings.filter(b => api.isUnlocked(b.level) && api.trivia[b.id] && !triviaDone.includes(b.id));
     return waiting.find(b => b.id === lastUnlocked) || waiting[0] || null;
   };
+  // Trivia checkpoint every 2 levels (playtest: you could finish all 8 levels without ever doing trivia).
+  // After levels 2, 4, 6 and 8 the questions for the buildings you just unlocked open automatically,
+  // and the next level waits until they're answered.
+  const CHECKPOINT_EVERY = 2;
+  const unlockedWithTrivia = () => api.buildings.filter(b => api.isUnlocked(b.level) && api.trivia[b.id]);
+  const checkpointOwed = () => {
+    const unlocked = unlockedWithTrivia();
+    const required = Math.floor(unlocked.length / CHECKPOINT_EVERY) * CHECKPOINT_EVERY;
+    const answered = unlocked.filter(b => triviaDone.includes(b.id)).length;
+    return Math.max(0, required - answered);
+  };
+  const levelsToCheckpoint = () => CHECKPOINT_EVERY - (api.unlockedCount() % CHECKPOINT_EVERY);
   const shortName = b => b.name.replace(/ (Building|Library|Centre)$/, "").replace("Engineering & Computer Science", "ECS");
   const triviaBtn = el("button", "wallet-launcher trivia-launcher");
   triviaBtn.type = "button";
-  hud.append(triviaBtn);
   function renderTriviaBtn() {
-    const b = pendingTrivia();
-    triviaBtn.classList.toggle("trivia-ready", Boolean(b));
-    triviaBtn.innerHTML = b
-      ? `🧠<span class="wallet-label"> Trivia: ${shortName(b)}</span> <span class="trivia-count">+1 hint</span>`
-      : `🧠<span class="wallet-label"> Trivia</span> <span class="trivia-count">${api.unlockedCount() ? "done" : "locked"}</span>`;
-    triviaBtn.setAttribute("aria-label", b ? `Answer a trivia question about ${b.name} to earn a hint` : "Campus trivia: unlock a building to get a question");
+    const owed = checkpointOwed();
+    const allDone = api.unlockedCount() >= api.buildings.length && !pendingTrivia();
+    triviaBtn.classList.toggle("trivia-ready", owed > 0);
+    if (owed) {
+      triviaBtn.innerHTML = `🧠<span class="wallet-label"> Trivia checkpoint</span> <span class="trivia-count">${owed} to answer</span>`;
+      triviaBtn.setAttribute("aria-label", `Trivia checkpoint: answer ${owed} question${owed === 1 ? "" : "s"} to keep playing`);
+    } else if (allDone) {
+      triviaBtn.innerHTML = `🧠<span class="wallet-label"> Trivia</span> <span class="trivia-count">all done</span>`;
+      triviaBtn.setAttribute("aria-label", "Campus trivia: all questions answered");
+    } else {
+      const n = levelsToCheckpoint();
+      triviaBtn.innerHTML = `🧠<span class="wallet-label"> Trivia in</span> <span class="trivia-count">${n} level${n === 1 ? "" : "s"}</span>`;
+      triviaBtn.setAttribute("aria-label", `Next trivia checkpoint in ${n} level${n === 1 ? "" : "s"}`);
+    }
   }
   renderTriviaBtn();
 
-  function openTopTrivia() {
+  function openTopTrivia(afterDone) {
     const say = (cls, text) => api.activityText("p", cls, text);
-    const b = pendingTrivia();
+    const owed = checkpointOwed();
+    const b = owed ? pendingTrivia() : null;
     if (!b) {
-      api.openActivityModal("Campus trivia", api.unlockedCount() ? "All caught up" : "Unlock a building first",
-        say("activity-intro", api.unlockedCount()
-          ? "You've answered the trivia for every building you've unlocked. Solve another level to unlock a new question."
-          : "Solve a picture puzzle to unlock a building. Each building you unlock comes with one trivia question worth +1 hint."));
+      const n = levelsToCheckpoint();
+      api.openActivityModal("Campus trivia", api.unlockedCount() >= api.buildings.length ? "All caught up" : "Next checkpoint soon",
+        say("activity-intro", api.unlockedCount() >= api.buildings.length
+          ? "You've answered the trivia for every building. Nice work!"
+          : `Trivia checkpoints happen every ${CHECKPOINT_EVERY} levels. Solve ${n} more level${n === 1 ? "" : "s"} and the questions for those buildings will pop up. Each correct answer earns 💡 +1 hint and 🪙 5 coins.`));
       return;
     }
+    const questionNo = CHECKPOINT_EVERY - owed + 1;
     const q = api.trivia[b.id];
     const content = document.createElement("div");
     content.className = "trivia-modal-content";
-    content.append(say("activity-intro", `You unlocked ${b.name}. Answer this question about it to earn 💡 +1 hint and 🪙 5 coins. Tip: the answer is in its Building information.`));
+    content.append(say("activity-intro", `Question ${Math.min(questionNo, CHECKPOINT_EVERY)} of ${CHECKPOINT_EVERY}: you unlocked ${b.name}. Answer to keep playing and earn 💡 +1 hint and 🪙 5 coins. Tip: the answer is in its Building information.`));
     content.append(say("trivia-question", q.question));
     const choices = document.createElement("div");
     choices.className = "trivia-choices";
@@ -332,6 +356,18 @@
           feedback.textContent = `Correct! You already have the maximum of 5 hints. ${q.fact}`;
         }
         renderTriviaBtn();
+        renderHints();
+        const more = checkpointOwed() > 0;
+        const go = api.activityText("button", "button gold trivia-continue", more ? "Next question →" : "✅ Checkpoint done, keep playing");
+        go.type = "button";
+        go.addEventListener("click", () => {
+          if (more) { openTopTrivia(afterDone); return; }
+          const close = document.getElementById("activity-modal-close");
+          if (close) close.click();
+          if (typeof afterDone === "function") afterDone();
+        });
+        content.append(go);
+        go.focus();
       });
       choices.append(button);
     });
@@ -343,22 +379,30 @@
       api.openBuilding(b);
     });
     content.append(choices, feedback, peek);
-    api.openActivityModal("Trivia for a hint", b.name, content);
+    api.openActivityModal("🧠 Trivia checkpoint", b.name, content);
   }
   triviaBtn.addEventListener("click", () => { stopTip(); openTopTrivia(); });
+  // Gate used by startLevel in script.js: true = a checkpoint is due, so show it instead of the level.
+  api.gate = building => {
+    if (!checkpointOwed()) return false;
+    stopTip();
+    const win = document.getElementById("win-modal");
+    if (win && win.classList.contains("open")) api.closeModal(win);
+    openTopTrivia(() => api.startLevel(building.level));
+    return true;
+  };
+  launcher.title = "Your Campus Passport: one stamp per building you unlock";
   if (SHOW_COLLECTION) hud.append(launcher);
+  hud.append(triviaBtn, statHints);
   if (topbar) topbar.appendChild(hud);
   else if (campusMap) campusMap.appendChild(launcher);
-  const syncStats = () => {
-    const b = document.getElementById("map-count"), h = document.getElementById("exploration-count");
-    statBuildings.innerHTML = `🏛️ <b>${b ? b.textContent.replace(/\s+/g, "") : "0/8"}</b><span class="map-hud-label"> buildings</span>`;
-    statHints.innerHTML = `💡 <b>${h ? h.textContent.replace(/\s+/g, "") : "0/8"}</b><span class="map-hud-label"> hints found</span>`;
-  };
-  ["map-count", "exploration-count"].forEach(id => {
-    const node = document.getElementById(id);
-    if (node) new MutationObserver(syncStats).observe(node, { childList: true, characterData: true, subtree: true });
-  });
-  syncStats();
+  function renderHints() {
+    const n = api.hintCount();
+    statHints.innerHTML = `💡 <b>${n}</b><span class="map-hud-label"> hint${n === 1 ? "" : "s"} to use</span>`;
+  }
+  const hintNode = document.getElementById("hint-count");
+  if (hintNode) new MutationObserver(renderHints).observe(hintNode, { childList: true, characterData: true, subtree: true });
+  renderHints();
 
   const menuPanel = document.getElementById("menu-panel");
   if (menuPanel && SHOW_COLLECTION) {
@@ -532,12 +576,14 @@
   function afterReveal(b) {
     const next = api.nextUnsolved(b.level);
     const guide = () => { if (next && mapIsVisible()) api.travelTo(next); };
+    // Every 2 levels: the trivia checkpoint pops up on its own once the building has bloomed.
+    if (checkpointOwed() && mapIsVisible()) { setTimeout(() => openTopTrivia(guide), 450); return; }
     if (tourSeen || !mapIsVisible()) { setTimeout(guide, 350); return; }
     // First time back on the map: a three-step tour of what the map is for (playtest fix).
     showTip(spotFor(b), `${b.name} is back in colour! Tap any unlocked building to read its information, which also holds your trivia answers.`, 1, 3, () =>
       showTip(triviaBtn, `Each building you unlock comes with one trivia question. Answer it to earn 💡 +1 hint for harder puzzles.`, 2, 3, () => {
         guide();
-        setTimeout(() => showTip(next ? spotFor(next) : statBuildings, next
+        setTimeout(() => showTip(next ? spotFor(next) : launcher, next
           ? `Levels go clockwise around campus. Your guide is walking to Level ${next.level}, ${next.name}. Press Play when you're ready.`
           : "You've unlocked every building!", 3, 3, endTour), 900);
       }));
@@ -559,6 +605,9 @@
         const mb = document.getElementById("win-map-button");
         if (mb) { mb.textContent = "View in map"; mb.classList.remove("gold"); }
       }
+      // Checkpoint due: tell the player before they press Next (the gate then shows the questions).
+      const nb = document.getElementById("win-next-button");
+      if (checkpointOwed() && nb && !nb.hidden) nb.textContent = "🧠 Trivia checkpoint, then next level";
     }, 0);
     if (!collected[b.id]) { collected[b.id] = new Date().toISOString(); saveWallet(); }
     revealProgress[b.id] = 0;                          // keep it grey until the bloom plays

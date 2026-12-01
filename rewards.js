@@ -62,14 +62,15 @@
   const pill = el("button", "wallet-launcher coin-launcher");
   pill.type = "button";
   function renderPill() {
-    pill.innerHTML = `🪙 <b class="coin-count">${coins}</b><span class="wallet-label"> coins · Avatars</span>`;
+    pill.innerHTML = `🪙 <b class="coin-count">${coins}</b><span class="wallet-label"> coins · Avatar shop</span>`;
     pill.setAttribute("aria-label", `${coins} coins. Open the avatar shop`);
+    pill.title = "Earn 10 coins per level and 5 per trivia answer. Spend them on avatars.";
     const affordable = AVATARS.some(a => !owned.includes(a.id) && a.price <= coins);
     pill.classList.toggle("can-buy", affordable);
   }
   function mountPill() {
     const hud = document.querySelector(".map-hud");
-    if (hud && !pill.isConnected) hud.insertBefore(pill, hud.querySelector(".trivia-launcher") || null);
+    if (hud && !pill.isConnected) hud.appendChild(pill); // order: Passport · Trivia · Hints · Coins
   }
 
   function addCoins(amount, reasonKey, label) {
