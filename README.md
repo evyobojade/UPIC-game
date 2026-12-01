@@ -80,7 +80,7 @@ Changes made from the alpha playtest report:
 
 
 ## Step 3 — real UVic map
-- New vector map `campus-map-uvic.svg` (main folder; falls back to `assets/campus-map-hd.png` if missing): Ring Road, The Quad, Petch Fountain, walkways, Finnerty Gardens, Cunningham Woods, Mystic Vale, residences and parking, drawn from UVic's official campus map.
+- New map `campus-map-uvic-v2.png` (drawn as `campus-map-uvic.svg`, saved as PNG so every browser shows it; main folder; falls back to `assets/campus-map-hd.png` if missing): Ring Road, The Quad, Petch Fountain, walkways, Finnerty Gardens, Cunningham Woods, Mystic Vale, residences and parking, drawn from UVic's official campus map.
 - The 8 level buildings sit in their real spots (each with its own roof colour); clickable spots and labels were moved to match.
 - Level order is unchanged (it already followed the real clockwise route from McPherson).
 

@@ -127,7 +127,7 @@ body:has(#map-page.active):not(:has(#game-page.active)) .map-hud {
 .wallet-card.owned:hover { transform: translateY(-3px) rotate(-.6deg); }
 .wallet-card.owned:focus-visible { outline: 3px solid #e7a900; outline-offset: 3px; }
 .wallet-card.missing { border-style: dashed; box-shadow: none; background: #f6f8fa; }
-.wallet-card-art { position: relative; aspect-ratio: 4 / 3; background-image: url("campus-map-uvic.svg"), url("assets/campus-map-hd.png"); background-repeat: no-repeat; }
+.wallet-card-art { position: relative; aspect-ratio: 4 / 3; background-image: url("campus-map-uvic-v2.png"), url("assets/campus-map-hd.png"); background-repeat: no-repeat; }
 .wallet-card.owned .wallet-card-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 55%) 48%, transparent 60%); background-size: 260% 100%; background-position: 120% 0; transition: background-position .9s ease; }
 .wallet-card.owned:hover .wallet-card-art::after, .wallet-card.dealing .wallet-card-art::after { background-position: -40% 0; }
 .wallet-card.missing .wallet-card-art { filter: grayscale(1) blur(2.5px) brightness(1.1); opacity: .55; }
